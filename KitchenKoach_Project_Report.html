@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KitchenKoach - Project Report</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Montserrat:wght@400;600;700;800&display=swap');
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+
+        .no-print-bar {
+            background: #1e293b;
+            color: #fff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .no-print-bar button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .no-print-bar button:hover {
+            background: #1d4ed8;
+        }
+
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 25px;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            height: 297mm;
+            background: white;
+            padding: 18mm 18mm 15mm 18mm;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+
+        /* Outer Double Border matching the sample PDF */
+        .page-border {
+            position: absolute;
+            top: 10mm;
+            bottom: 10mm;
+            left: 10mm;
+            right: 10mm;
+            border: 3.5px solid #1a1a1a;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        .page-border::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-footer {
+            text-align: right;
+            font-size: 11px;
+            font-weight: 600;
+            color: #333;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        /* Header Styles */
+        .uni-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        .uni-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .uni-title-main {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #b91c1c;
+            line-height: 1.1;
+        }
+
+        .uni-title-sub {
+            font-size: 11px;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .inst-title {
+            text-align: right;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e3a8a;
+            line-height: 1.3;
+        }
+
+        /* Titles */
+        .main-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: #0b2545;
+            text-align: center;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+            margin: 25px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section-subheading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0b2545;
+            margin: 16px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tables */
+        table.report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        table.report-table th {
+            background-color: #0b2545;
+            color: white;
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 12px;
+            border: 1px solid #0b2545;
+        }
+
+        table.report-table td {
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+        }
+
+        table.report-table tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        /* List Items */
+        .bullet-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            font-size: 14.5px;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: "❖";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #0b2545;
+            font-size: 16px;
+        }
+
+        .star-list li::before {
+            content: "✦";
+            color: #0b2545;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            font-weight: bold;
+            color: #0b2545;
+        }
+
+        /* Diagrams and Flowcharts */
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            gap: 8px;
+        }
+
+        .flow-step {
+            background-color: #0b2545;
+            color: white;
+            padding: 10px 24px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+            min-width: 220px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .flow-start, .flow-stop {
+            background-color: #0b2545;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .flow-decision {
+            width: 130px;
+            height: 70px;
+            background: #0b2545;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            font-weight: 700;
+            font-size: 13px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .flow-arrow {
+            font-size: 18px;
+            color: #0b2545;
+            font-weight: bold;
+        }
+
+        .circle-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #0b2545;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 4px auto;
+        }
+
+        /* ER Diagram Boxes */
+        .er-diagram {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 15px 0;
+        }
+
+        .er-card {
+            border: 2px solid #0b2545;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .er-card-header {
+            background: #0b2545;
+            color: white;
+            font-weight: 700;
+            padding: 6px 12px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .er-card-body {
+            padding: 8px 12px;
+            font-size: 11.5px;
+        }
+
+        .er-card-body div {
+            padding: 2px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+
+        /* UI Mockup Showcase */
+        .ui-showcase {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .ui-showcase-title {
+            font-weight: 700;
+            color: #0b2545;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ui-mock-screen {
+            background: white;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        /* Cover Page Specific */
+        .cover-page {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            height: 100%;
+            padding: 20px 0;
+        }
+
+        .cover-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #0b2545;
+            margin: 15px 0;
+        }
+
+        .cover-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .no-print-bar {
+                display: none !important;
+            }
+            .page-container {
+                padding: 0;
+                gap: 0;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="no-print-bar">
+        <div>
+            <strong>KitchenKoach Project Report</strong> (Ganpat University / AMPICS Format)
+        </div>
+        <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+
+    <div class="page-container">
+
+        <!-- ================= PAGE 1: TITLE / COVER PAGE ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <div class="uni-header">
+                    <div class="uni-logo-box">
+                        <div style="font-size: 32px; color: #b91c1c;">🎓</div>
+                        <div>
+                            <div class="uni-title-main">Ganpat<br>University</div>
+                            <div class="uni-title-sub">॥ विद्यया समाजोत्कर्षः ॥</div>
+                        </div>
+                    </div>
+                    <div class="inst-title">
+                        A. M. Patel<br>Institute of<br>Computer Studies
+                    </div>
+                </div>
+
+                <div class="cover-page">
+                    <div>
+                        <p style="font-size: 18px; font-weight: 600; color: #4b5563; margin-bottom: 8px;">A Project Report On</p>
+                        <h1 class="cover-title">“KitchenKoach”<br><span style="font-size: 20px; font-weight: 600; color: #2563eb;">Online Recipe Sharing & Grocery Management System</span></h1>
+                    </div>
+
+                    <div style="margin: 15px 0;">
+                        <h3 class="cover-section-title">Submitted By</h3>
+                        <p style="font-size: 17px; font-weight: 700; color: #1f2937;">Student Name: _______________________</p>
+                        <p style="font-size: 15px; color: #4b5563; font-weight: 600; margin-top: 4px;">Enrollment No: ___________________</p>
+                        <div style="display: inline-block; background: #0b2545; color: white; padding: 6px 18px; border-radius: 4px; font-weight: bold; margin-top: 10px;">
+                            Group No :- 01
+                        </div>
+                    </div>
+
+                    <div style="margin: 10px 0;">
+                        <p style="font-size: 16px; font-weight: 700; color: #1f2937;">B.C.A Sem – V</p>
+                        <p style="font-size: 15px; font-weight: 600; color: #4b5563;">Academic Year : 2024 – 2025</p>
+                    </div>
+
+                    <div style="margin: 15px 0;">
+                        <h3 class="cover-section-title">Internal Guide</h3>
+                        <p style="font-size: 16px; font-weight: 700; color: #1f2937;">Dr. Savan K Patel</p>
+                        <p style="font-size: 13px; color: #6b7280;">Assistant Professor, AMPICS</p>
+                    </div>
+
+                    <div style="border-top: 1px solid #e5e7eb; padding-top: 12px;">
+                        <h3 class="cover-section-title">Submitted To</h3>
+                        <p style="font-size: 15px; font-weight: 700; color: #1f2937;">Acharya Motibhai Patel Institute Of Computer Studies</p>
+                        <p style="font-size: 14px; font-weight: 600; color: #4b5563;">Ganpat University</p>
+                        <p style="font-size: 13px; color: #6b7280;">Kherva-382711, Mehsana, Gujarat</p>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 1 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: CERTIFICATE ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <div class="uni-header">
+                    <div class="uni-logo-box">
+                        <div style="font-size: 28px; color: #b91c1c;">🎓</div>
+                        <div>
+                            <div class="uni-title-main" style="font-size: 16px;">Ganpat University</div>
+                            <div class="uni-title-sub">॥ विद्यया समाजोत्कर्षः ॥</div>
+                        </div>
+                    </div>
+                    <div class="inst-title" style="font-size: 11px;">
+                        Acharya Motibhai Patel Institute of Computer Studies,<br>Ganpat University, Kherva - 382711
+                    </div>
+                </div>
+
+                <h1 class="main-heading">CERTIFICATE</h1>
+
+                <p style="text-align: center; font-weight: 700; font-size: 15px; letter-spacing: 1px; color: #374151; margin-bottom: 25px;">
+                    TO WHOM SO EVER IT MAY CONCERN
+                </p>
+
+                <p style="font-size: 15px; line-height: 1.9; text-align: justify; color: #1f2937; margin-bottom: 30px;">
+                    This is to certify that the following student of <strong>B.C.A. Semester – V</strong> has successfully completed their major project work titled <strong>“KITCHENKOACH (ONLINE RECIPE SHARING & GROCERY MANAGEMENT SYSTEM)”</strong> by satisfactorily fulfilling the practical and academic requirements for the subject <strong>U35A5SDPI</strong> in the academic year <strong>2024 – 2025</strong>.
+                </p>
+
+                <table class="report-table" style="margin-bottom: 60px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">No.</th>
+                            <th style="width: 50%;">Name</th>
+                            <th style="width: 35%;">Enrollment No.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1.</strong></td>
+                            <td>____________________________________</td>
+                            <td>____________________</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="display: flex; justify-content: space-between; text-align: center; margin-top: auto; padding-bottom: 30px;">
+                    <div>
+                        <p style="font-size: 14px; font-weight: 800; color: #0b2545;">Internal Guide</p>
+                        <div style="height: 45px;"></div>
+                        <p style="font-size: 13px; font-weight: 700; color: #1f2937;">Dr. Savan K Patel</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 14px; font-weight: 800; color: #0b2545;">Program Co-Ordinator</p>
+                        <div style="height: 45px;"></div>
+                        <p style="font-size: 13px; font-weight: 700; color: #1f2937;">Dr. Savan K Patel</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 14px; font-weight: 800; color: #0b2545;">DEAN, FCA</p>
+                        <div style="height: 45px;"></div>
+                        <p style="font-size: 13px; font-weight: 700; color: #1f2937;">Dr. Nirbhay Chaubey</p>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 2 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: ACKNOWLEDGEMENT ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">ACKNOWLEDGEMENT</h1>
+
+                <div style="font-size: 15px; line-height: 1.9; text-align: justify; color: #1f2937;">
+                    <p style="margin-bottom: 18px;">
+                        An acknowledgement should be an expression of genuine gratitude and not a set of platitudes. Here we pen down the thankfulness. We owe to all those who made this endeavor of developing <strong>KitchenKoach</strong> successful. We do not want to miss the opportunity to thank all those who have helped us either directly or indirectly, through their constant support and guidance, which helped us put in our best efforts.
+                    </p>
+
+                    <p style="margin-bottom: 18px;">
+                        We express our deepest gratitude to our project guide and coordinator, <strong>Dr. Savan K. Patel</strong>, for providing invaluable guidance, inspiring suggestions, and consistent motivation throughout the lifecycle of this project.
+                    </p>
+
+                    <p style="margin-bottom: 18px;">
+                        We are profoundly thankful to <strong>AMPICS (Acharya Motibhai Patel Institute of Computer Studies)</strong> and <strong>Ganpat University</strong> for providing us with high-tech lab premises, resources, and an outstanding academic environment to carry out this project.
+                    </p>
+
+                    <p style="margin-bottom: 18px;">
+                        We would also like to extend our sincere appreciation to <strong>Dr. Nirbhay Chaubey</strong>, Dean of FCA, and all other teaching and non-teaching faculty members of AMPICS, Kherva, who supported us greatly during the tenure of the project.
+                    </p>
+
+                    <p>
+                        At last but not least, we must say that the quality of guidance, co-operation, and inspiration provided by our mentors, peers, and family members has been truly priceless. We cannot express our sincere gratitude in mere words.
+                    </p>
+                </div>
+
+                <div class="page-footer">Page 3 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 4: PREFACE ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PREFACE</h1>
+
+                <div style="font-size: 15px; line-height: 1.85; text-align: justify; color: #1f2937;">
+                    <p style="margin-bottom: 16px;">
+                        Welcome to the comprehensive project report developed for the web application <strong>KitchenKoach</strong>, undertaken as part of the full-time curriculum requirement for <strong>BCA SEM-V</strong> at <strong>AMPICS, Ganpat University, Kherva</strong>.
+                    </p>
+
+                    <p style="margin-bottom: 16px;">
+                        The primary purpose of this project report is to provide an in-depth understanding of the system architecture, design specifications, business workflows, and technical implementation of the <strong>KitchenKoach</strong> application. KitchenKoach bridges the gap between home cooking passion and digital convenience by integrating rich recipe discovery, video guides, meal subscriptions, nutrition metrics, and ingredient shopping cart management.
+                    </p>
+
+                    <p style="margin-bottom: 16px;">
+                        This document is systematically organized into standard software engineering phases, comprising:
+                    </p>
+
+                    <ul class="bullet-list" style="margin-left: 10px;">
+                        <li><strong>System Overview & Requirements:</strong> Organization profile, existing system limitations, proposed system benefits, and hardware/software configurations.</li>
+                        <li><strong>System Modeling:</strong> Admin & User Flowcharts, Context & Level-1 Data Flow Diagrams (DFD), and detailed Entity-Relationship (E-R) Diagrams.</li>
+                        <li><strong>Database Architecture:</strong> Comprehensive Data Dictionary detailing all 12 operational database tables with constraints and data types.</li>
+                        <li><strong>Process Descriptions & Algorithms:</strong> Step-by-step algorithms governing administrative tasks and end-user workflows.</li>
+                        <li><strong>UI/UX Design:</strong> Complete visual blueprints and functional screens of both Admin and User Portals.</li>
+                        <li><strong>Quality Assurance & Future Scope:</strong> Validation and system testing, post-implementation reviews, future enhancements, and reference bibliography.</li>
+                    </ul>
+                </div>
+
+                <div class="page-footer">Page 4 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 5: INDEX ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">INDEX</h1>
+
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%; text-align: center;">Sl. No.</th>
+                            <th style="width: 68%;">TITLE</th>
+                            <th style="width: 20%; text-align: center;">PAGE No.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="text-align: center;"><strong>1</strong></td><td>About Organization / Platform</td><td style="text-align: center;"><strong>06</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>2</strong></td><td>Project Profile</td><td style="text-align: center;"><strong>07</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>3</strong></td><td>Existing System</td><td style="text-align: center;"><strong>08</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>4</strong></td><td>Need for New system</td><td style="text-align: center;"><strong>09</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>5</strong></td><td>Hardware Requirement</td><td style="text-align: center;"><strong>10</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>6</strong></td><td>Software Requirement</td><td style="text-align: center;"><strong>11</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>7</strong></td><td>System Flow Chart (Admin & User)</td><td style="text-align: center;"><strong>12 - 19</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>8</strong></td><td>Data Flow Diagram (DFD)</td><td style="text-align: center;"><strong>20 - 24</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>9</strong></td><td>ER Diagram</td><td style="text-align: center;"><strong>25 - 26</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>10</strong></td><td>Data Dictionary</td><td style="text-align: center;"><strong>27 – 33</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>11</strong></td><td>Process Description (Admin & User)</td><td style="text-align: center;"><strong>34 – 37</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>12</strong></td><td>Process Algorithm (Admin & User)</td><td style="text-align: center;"><strong>38 – 40</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>13</strong></td><td>Input / Output Design (Admin & User)</td><td style="text-align: center;"><strong>41 – 63</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>14</strong></td><td>Testing</td><td style="text-align: center;"><strong>64</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>15</strong></td><td>Post Implementation Review</td><td style="text-align: center;"><strong>65</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>16</strong></td><td>Future Enhancement</td><td style="text-align: center;"><strong>66</strong></td></tr>
+                        <tr><td style="text-align: center;"><strong>17</strong></td><td>Bibliography</td><td style="text-align: center;"><strong>67</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 5 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 6: ABOUT ORGANIZATION ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">ABOUT ORGANIZATION</h1>
+
+                <table class="report-table" style="margin-top: 30px;">
+                    <tr>
+                        <td style="width: 30%; font-weight: bold; background: #f8fafc;">Platform Name</td>
+                        <td style="font-weight: bold; color: #0b2545; font-size: 15px;">KITCHENKOACH Platform</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Key Facilities :</td>
+                        <td>
+                            • Master Culinary Video Tutorials & Guided Cooking Steps<br>
+                            • Categorized Multi-Cuisine Recipes (Starters, Main, Desserts)<br>
+                            • Nutritional Value Breakdown (Calories, Protein, Carbs, Fat)<br>
+                            • Integrated Grocery & Kitchenware Store with Cart & Checkout<br>
+                            • Subscription Plans for Premium Masterclasses<br>
+                            • User-Submitted Recipes & Community Reviews<br>
+                            • Wishlist & Instant Search Auto-Suggestions
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Address :</td>
+                        <td>
+                            KitchenKoach Culinary Digital Hub,<br>
+                            Ganpat University Knowledge Corridor,<br>
+                            Kherva, Mehsana - 384002, Gujarat, India
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Contact No. :</td>
+                        <td>+91 98765 43210</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Email Id :</td>
+                        <td style="color: #2563eb; font-weight: 600;">support@kitchenkoach.com</td>
+                    </tr>
+                </table>
+
+                <div class="page-footer">Page 6 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 7: PROJECT PROFILE ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROJECT PROFILE</h1>
+
+                <table class="report-table" style="margin-top: 20px;">
+                    <tr>
+                        <td style="width: 30%; font-weight: bold; background: #f8fafc;">Project Name</td>
+                        <td style="font-weight: bold; color: #0b2545;">KitchenKoach - Online Recipe Sharing & Grocery Management System</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Objective :</td>
+                        <td>To provide an end-to-end digital culinary coaching and e-commerce portal where users can discover recipes, follow guided step-by-step videos, monitor nutrition, subscribe to cooking tiers, and purchase ingredients/products seamlessly.</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Front-End Tool :</td>
+                        <td>HTML5, CSS3, JavaScript, Bootstrap, Django Templates</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Back-End Tool :</td>
+                        <td>Python 3.10+, Django Web Framework, SQLite3 / MySQL</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Editor :</td>
+                        <td>VS Code (Visual Studio Code)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Application :</td>
+                        <td>Responsive Web Application</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Developed For :</td>
+                        <td>Culinary Enthusiasts, Home Cooks, and KitchenKoach Admins</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Developed By :</td>
+                        <td>Student Name: _______________________<br>Enrollment: ___________________</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Group No. :</td>
+                        <td>01</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Internal Guide :</td>
+                        <td>Dr. Savan K Patel</td>
+                    </tr>
+                </table>
+
+                <div class="page-footer">Page 7 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 8: EXISTING SYSTEM ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">EXISTING SYSTEM</h1>
+
+                <div style="margin-top: 35px;">
+                    <ul class="bullet-list" style="font-size: 16px;">
+                        <li><strong>Traditional Cookbooks & Scattered Media:</strong> Users rely on physical cookbooks, television shows, or unorganized social media posts where recipe measurements and steps are difficult to replicate.</li>
+                        <li><strong>No Integrated Ingredient Purchasing:</strong> In traditional platforms, after finding a recipe, users must separately create grocery lists and locate items across multiple retail stores.</li>
+                        <li><strong>Lack of Nutritional Breakdown:</strong> Most recipe websites do not calculate or provide precise nutritional values (calories, fat, carbs, protein) per serving.</li>
+                        <li><strong>No Interactive Video & Cooking Steps:</strong> Existing static blogs do not synchronize step-by-step interactive instructions with high-definition video walkthroughs.</li>
+                        <li><strong>Absence of Community Contribution & Review System:</strong> Home chefs do not have an organized portal to publish their own recipes, track viewer feedback, and build their culinary portfolio.</li>
+                        <li><strong>Not User Friendly & Highly Segmented:</strong> Users must switch between 3 to 4 distinct apps to learn cooking, track diet, and purchase kitchen ingredients.</li>
+                    </ul>
+                </div>
+
+                <div class="page-footer">Page 8 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 9: NEED FOR NEW SYSTEM ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">NEED FOR NEW SYSTEM</h1>
+
+                <div style="margin-top: 30px;">
+                    <ul class="bullet-list" style="font-size: 16px;">
+                        <li><strong>Unified Culinary Learning & E-Commerce:</strong> Delivers a single platform combining recipe discovery, video coaching, and instant ingredient shopping.</li>
+                        <li><strong>Step-by-Step Cooking Guidance:</strong> Provides preparation time, cooking time, video links, step-by-step instructions, and ingredient checklists.</li>
+                        <li><strong>Detailed Nutritional Profiles:</strong> Automatically presents calories, fat, protein, and carbohydrates to help health-conscious users make informed choices.</li>
+                        <li><strong>Subscription & Premium Access:</strong> Introduces tailored subscription packages for curated culinary masterclasses and VIP chef interactions.</li>
+                        <li><strong>User Recipe Uploads & Wishlist:</strong> Allows passionate users to upload original recipes, review dishes, and save favorites to personal wishlists.</li>
+                        <li><strong>Automated Cart, Checkout & Order Management:</strong> Full e-commerce flow with delivery address mapping, order tracking, and invoice generation.</li>
+                        <li><strong>Robust Administrative Dashboard:</strong> Centralized dashboard for managing categories, subcategories, products, recipes, user orders, and analytical reports.</li>
+                    </ul>
+                </div>
+
+                <div class="page-footer">Page 9 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 10: HARDWARE REQUIREMENT ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">HARDWARE REQUIREMENT</h1>
+
+                <div class="section-subheading">❖ SERVER SIDE</div>
+                <table class="report-table">
+                    <tr>
+                        <td style="width: 35%; font-weight: bold; background: #f8fafc;">Processor :</td>
+                        <td>Intel Core i5 / AMD Ryzen 5 or higher (Quad-Core 2.5GHz+)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Hard Disk :</td>
+                        <td>250 GB SSD (Solid State Drive) or Above</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">RAM :</td>
+                        <td>8 GB DDR4 or Above</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Network :</td>
+                        <td>High-Speed Broadband Connection (100 Mbps+)</td>
+                    </tr>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 35px;">❖ CLIENT SIDE</div>
+                <table class="report-table">
+                    <tr>
+                        <td style="width: 35%; font-weight: bold; background: #f8fafc;">Processor :</td>
+                        <td>Intel Core i3 / AMD Dual Core or equivalent Mobile Processor</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">RAM :</td>
+                        <td>2 GB DDR3 or Above</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Storage :</td>
+                        <td>10 GB Free Storage Space</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Display :</td>
+                        <td>1024 x 768 Resolution or higher (Mobile / Desktop)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Operating System :</td>
+                        <td>Windows 7 / 8 / 10 / 11, macOS, Linux, Android, iOS</td>
+                    </tr>
+                </table>
+
+                <div class="page-footer">Page 10 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 11: SOFTWARE REQUIREMENT ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">SOFTWARE REQUIREMENT</h1>
+
+                <div class="section-subheading">❖ SERVER SIDE</div>
+                <table class="report-table">
+                    <tr>
+                        <td style="width: 35%; font-weight: bold; background: #f8fafc;">Operating System :</td>
+                        <td>Windows 10 / 11 / Linux (Ubuntu 22.04 LTS)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Back-End Environment :</td>
+                        <td>Python 3.10+, Django Web Framework 5.x</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Database Server :</td>
+                        <td>MySQL Server / SQLite3 / PostgreSQL</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Web Server Gateway :</td>
+                        <td>WSGI / ASGI (Gunicorn / Daphne / Django Dev Server)</td>
+                    </tr>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 35px;">❖ CLIENT SIDE</div>
+                <table class="report-table">
+                    <tr>
+                        <td style="width: 35%; font-weight: bold; background: #f8fafc;">Operating System :</td>
+                        <td>Windows 7+, macOS, Android, iOS</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Web Browser :</td>
+                        <td>Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari, Opera</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold; background: #f8fafc;">Front-End Languages :</td>
+                        <td>HTML5, CSS3, JavaScript (ES6+), Bootstrap 5</td>
+                    </tr>
+                </table>
+
+                <div class="page-footer">Page 11 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 12: FLOWCHART ADMIN (PART 1) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 15px;">⭕ ADMIN WORKFLOW</h2>
+
+                <div class="flowchart-container">
+                    <div class="flow-start">START</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Admin Enter Username & Password</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-decision">Login Valid?</div>
+                    <div style="font-size: 12px; color: #b91c1c; font-weight: bold;">[NO] → Re-enter Credentials</div>
+                    <div style="font-size: 12px; color: #16a34a; font-weight: bold;">[YES] ↓</div>
+                    <div class="flow-step">Open Admin Dashboard</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Categories & Subcategories</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="circle-badge">A</div>
+                </div>
+
+                <div class="page-footer">Page 12 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 13: FLOWCHART ADMIN (PART 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART (ADMIN Cont..)</h1>
+
+                <div class="flowchart-container" style="margin-top: 20px;">
+                    <div class="circle-badge">A</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Recipes (Add, Edit, Delete, Steps, Video)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Products & Grocery Items</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Customer Orders & Order Items</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage User Accounts & Roles</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="circle-badge">B</div>
+                </div>
+
+                <div class="page-footer">Page 13 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 14: FLOWCHART ADMIN (PART 3) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART (ADMIN Cont..)</h1>
+
+                <div class="flowchart-container" style="margin-top: 20px;">
+                    <div class="circle-badge">B</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Reviews & Customer Feedback</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Subscriptions & Membership Plans</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Manage Delivery Areas & Pincodes</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="circle-badge">C</div>
+                </div>
+
+                <div class="page-footer">Page 14 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 15: FLOWCHART ADMIN (PART 4) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART (ADMIN Cont..)</h1>
+
+                <div class="flowchart-container" style="margin-top: 30px;">
+                    <div class="circle-badge">C</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Generate Analytical & Sales Reports (Charts/Tables)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Update Admin Profile & Password</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step" style="background: #b91c1c;">Admin Logout</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-stop">STOP</div>
+                </div>
+
+                <div class="page-footer">Page 15 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 16: FLOWCHART USER (PART 1) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 15px;">⭕ USER WORKFLOW</h2>
+
+                <div class="flowchart-container">
+                    <div class="flow-start">START</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Browse Home Page & Featured Recipes</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">View Cuisine Categories & Sub-Categories</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Explore Recipes, Video Tutorials & Ingredients</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-decision">Existing User?</div>
+                    <div style="display: flex; gap: 40px; margin-top: 5px;">
+                        <span style="font-weight: bold; color: #16a34a;">[YES] → A</span>
+                        <span style="font-weight: bold; color: #b91c1c;">[NO] → Registration → B</span>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 16 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 17: FLOWCHART USER (PART 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART (USER Cont..)</h1>
+
+                <div class="flowchart-container" style="margin-top: 20px;">
+                    <div style="display: flex; gap: 60px;">
+                        <div class="circle-badge">A</div>
+                        <div class="circle-badge">B</div>
+                    </div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Enter Login Credentials (Email & Password)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-decision">Login OK?</div>
+                    <div style="font-size: 12px; color: #16a34a; font-weight: bold;">[YES] ↓</div>
+                    <div class="flow-step">Access User Profile & Personalized Dashboard</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="circle-badge">C</div>
+                </div>
+
+                <div class="page-footer">Page 17 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 18: FLOWCHART USER (PART 3) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART (USER Cont..)</h1>
+
+                <div class="flowchart-container" style="margin-top: 20px;">
+                    <div class="circle-badge">C</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Browse Grocery Shop & Products</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Add Products to Shopping Cart / Wishlist</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Proceed to Checkout & Enter Delivery Address</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Select Payment Method (COD / Online) & Confirm Order</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="circle-badge">D</div>
+                </div>
+
+                <div class="page-footer">Page 18 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 19: FLOWCHART USER (PART 4) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FLOW CHART (USER Cont..)</h1>
+
+                <div class="flowchart-container" style="margin-top: 25px;">
+                    <div class="circle-badge">D</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">View Order History & Download Invoice</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Upload New Recipe with Images & Steps</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step">Submit Recipe Review & Rating</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step" style="background: #b91c1c;">User Logout</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-stop">STOP</div>
+                </div>
+
+                <div class="page-footer">Page 19 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 20: DATA FLOW DIAGRAM (CONTEXT LEVEL) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA FLOW DIAGRAM</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 25px;">CONTEXT LEVEL DFD (LEVEL 0)</h2>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin: 60px 0; padding: 20px;">
+                    <div style="background: #0b2545; color: white; padding: 20px 15px; width: 140px; text-align: center; font-weight: bold; border-radius: 4px;">
+                        ADMIN
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                        <div style="font-size: 11px; color: #374151; font-weight: bold;">
+                            Manage Recipes, Products, Subscriptions →<br>
+                            ← View Orders, Invoices, Reviews, Reports
+                        </div>
+                        <div style="width: 140px; height: 140px; border-radius: 50%; background: #0b2545; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                            <div style="font-size: 12px; opacity: 0.8;">0.0</div>
+                            <div style="font-size: 13px;">KITCHENKOACH SYSTEM</div>
+                        </div>
+                        <div style="font-size: 11px; color: #374151; font-weight: bold;">
+                            ← View Recipes, Video Guides, Products<br>
+                            Place Orders, Submit Recipes, Reviews →
+                        </div>
+                    </div>
+
+                    <div style="background: #0b2545; color: white; padding: 20px 15px; width: 140px; text-align: center; font-weight: bold; border-radius: 4px;">
+                        USER / CUSTOMER
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 20 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 21: LEVEL 1 DFD ADMIN (PART 1) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FIRST LEVEL DFD (ADMIN)</h1>
+
+                <table class="report-table" style="font-size: 12px;">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Process Name</th>
+                            <th>Input Data</th>
+                            <th>Data Store</th>
+                            <th>Output / Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1.0</strong></td>
+                            <td>Admin Authentication</td>
+                            <td>Admin Username, Password</td>
+                            <td><code>user</code> (is_admin=1)</td>
+                            <td>Session Token, Access Rights</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2.0</strong></td>
+                            <td>Manage Category</td>
+                            <td>Category Name, ID</td>
+                            <td><code>category</code></td>
+                            <td>Category List, Status</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3.0</strong></td>
+                            <td>Manage Subcategory</td>
+                            <td>Subcategory Name, Desc, Cat_ID</td>
+                            <td><code>sub_category</code></td>
+                            <td>Subcategory List</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4.0</strong></td>
+                            <td>Manage Recipe</td>
+                            <td>Recipe Name, Steps, Time, Video, Nutrients</td>
+                            <td><code>recipe</code></td>
+                            <td>Recipe Directory Updated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5.0</strong></td>
+                            <td>Manage Products</td>
+                            <td>Product Name, Price, Weight, Image</td>
+                            <td><code>product</code></td>
+                            <td>Product Catalog Updated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6.0</strong></td>
+                            <td>Manage Orders</td>
+                            <td>Order Status, Date, User Info</td>
+                            <td><code>order</code>, <code>order_item</code></td>
+                            <td>Order Summary & Invoices</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 21 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 22: LEVEL 1 DFD ADMIN (PART 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FIRST LEVEL DFD (ADMIN Cont..)</h1>
+
+                <table class="report-table" style="font-size: 12px;">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Process Name</th>
+                            <th>Input Data</th>
+                            <th>Data Store</th>
+                            <th>Output / Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>7.0</strong></td>
+                            <td>Manage Users</td>
+                            <td>User Profile, Role, Status</td>
+                            <td><code>user</code></td>
+                            <td>User List, Activity Log</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8.0</strong></td>
+                            <td>Manage Subscriptions</td>
+                            <td>Plan Name, Price, Duration, Desc</td>
+                            <td><code>subscription</code></td>
+                            <td>Subscription Tiers Active</td>
+                        </tr>
+                        <tr>
+                            <td><strong>9.0</strong></td>
+                            <td>Manage Delivery Areas</td>
+                            <td>Area Name, Pincode</td>
+                            <td><code>area</code></td>
+                            <td>Serviceable Area List</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10.0</strong></td>
+                            <td>Manage Reviews</td>
+                            <td>Review ID, Delete Request</td>
+                            <td><code>review</code></td>
+                            <td>Moderated Review Stream</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11.0</strong></td>
+                            <td>Generate Analytics</td>
+                            <td>Date Filter, Category Filter</td>
+                            <td><code>order</code>, <code>recipe</code>, <code>user</code></td>
+                            <td>Sales Charts & Summaries</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 22 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 23: LEVEL 1 DFD USER (PART 1) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FIRST LEVEL DFD (USER)</h1>
+
+                <table class="report-table" style="font-size: 12px;">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Process Name</th>
+                            <th>Input Data</th>
+                            <th>Data Store</th>
+                            <th>Output / Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1.0</strong></td>
+                            <td>User Registration & Login</td>
+                            <td>Name, Email, Password, Contact</td>
+                            <td><code>user</code></td>
+                            <td>User Account & Auth Session</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2.0</strong></td>
+                            <td>Browse & Search Recipes</td>
+                            <td>Keyword, Category ID</td>
+                            <td><code>recipe</code>, <code>category</code></td>
+                            <td>Recipe Cards & Video Details</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3.0</strong></td>
+                            <td>Manage Wishlist</td>
+                            <td>User ID, Recipe ID</td>
+                            <td><code>wishlist</code></td>
+                            <td>Saved Recipe List</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4.0</strong></td>
+                            <td>Manage Shopping Cart</td>
+                            <td>Product ID, Quantity, Price</td>
+                            <td><code>cart</code>, <code>product</code></td>
+                            <td>Active Cart Calculation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5.0</strong></td>
+                            <td>Upload Custom Recipe</td>
+                            <td>Recipe Details, Multi-Images, Steps</td>
+                            <td><code>recipe</code></td>
+                            <td>Published User Recipe</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 23 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 24: LEVEL 1 DFD USER (PART 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FIRST LEVEL DFD (USER Cont..)</h1>
+
+                <table class="report-table" style="font-size: 12px;">
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Process Name</th>
+                            <th>Input Data</th>
+                            <th>Data Store</th>
+                            <th>Output / Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>6.0</strong></td>
+                            <td>Order Checkout & Billing</td>
+                            <td>Delivery Address, City, Zip, Phone</td>
+                            <td><code>order</code>, <code>order_item</code>, <code>cart</code></td>
+                            <td>Order Placed & Invoice Generated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>7.0</strong></td>
+                            <td>Subscription Upgrade</td>
+                            <td>Sub_ID, Payment Token</td>
+                            <td><code>user</code>, <code>subscription</code></td>
+                            <td>Premium Account Activated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>8.0</strong></td>
+                            <td>Submit Recipe Review</td>
+                            <td>Rating, Feedback, Recipe_ID</td>
+                            <td><code>review</code></td>
+                            <td>Review Published on Recipe Page</td>
+                        </tr>
+                        <tr>
+                            <td><strong>9.0</strong></td>
+                            <td>View Order History</td>
+                            <td>User ID</td>
+                            <td><code>order</code>, <code>order_item</code></td>
+                            <td>Past Orders with Detailed Items</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 24 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 25: E-R DIAGRAM (PART 1) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">E-R DIAGRAM</h1>
+                <h2 style="font-size: 15px; color: #0b2545; text-align: center; margin-bottom: 15px;">ENTITIES & RELATIONSHIPS (CORE PORTAL)</h2>
+
+                <div class="er-diagram">
+                    <div class="er-card">
+                        <div class="er-card-header">USER ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> user_id</div>
+                            <div>user_name, user_contact, email</div>
+                            <div>password, is_admin, otp, profile_pic</div>
+                            <div><strong>FK:</strong> sub_id, area_id</div>
+                            <div>sub_start_date, expire_date</div>
+                        </div>
+                    </div>
+
+                    <div class="er-card">
+                        <div class="er-card-header">SUBSCRIPTION ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> sub_id</div>
+                            <div>sub_name, sub_description</div>
+                            <div>sub_price, sub_duration</div>
+                        </div>
+                    </div>
+
+                    <div class="er-card">
+                        <div class="er-card-header">RECIPE ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> recipe_id</div>
+                            <div>recipe_name, recipe_desc, ingridents</div>
+                            <div>recipe_prepare_time, recipe_cooking_time</div>
+                            <div>recipe_video, calories, fat, carbs, protein</div>
+                            <div>recipe_image, recipe_image1..4, steps</div>
+                            <div><strong>FK:</strong> user_id, sub_category_id</div>
+                        </div>
+                    </div>
+
+                    <div class="er-card">
+                        <div class="er-card-header">CATEGORY & SUB_CATEGORY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> category_id, sub_category_id</div>
+                            <div>category_name, sub_category_name</div>
+                            <div>description</div>
+                            <div><strong>FK:</strong> category_id</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 25 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 26: E-R DIAGRAM (PART 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">E-R DIAGRAM (Cont..)</h1>
+                <h2 style="font-size: 15px; color: #0b2545; text-align: center; margin-bottom: 15px;">ENTITIES & RELATIONSHIPS (E-COMMERCE & SOCIAL)</h2>
+
+                <div class="er-diagram">
+                    <div class="er-card">
+                        <div class="er-card-header">PRODUCT ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> product_id</div>
+                            <div>product_name, product_desc</div>
+                            <div>product_weight, product_price</div>
+                            <div>product_image</div>
+                        </div>
+                    </div>
+
+                    <div class="er-card">
+                        <div class="er-card-header">ORDER & ORDER_ITEM ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> order_id, order_item_id</div>
+                            <div>order_date, total_amt, payment_status</div>
+                            <div>street_add, city, zip_code, contact</div>
+                            <div><strong>FK:</strong> user_id, order_id, product_id</div>
+                            <div>order_item_qty, order_item_price</div>
+                        </div>
+                    </div>
+
+                    <div class="er-card">
+                        <div class="er-card-header">CART & WISHLIST ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> cart_id, wishlist_id</div>
+                            <div>cart_qty, cart_price, wishlist_date</div>
+                            <div><strong>FK:</strong> user_id, product_id, recipe_id</div>
+                        </div>
+                    </div>
+
+                    <div class="er-card">
+                        <div class="er-card-header">REVIEW & AREA ENTITY</div>
+                        <div class="er-card-body">
+                            <div><strong>PK:</strong> review_id, area_id</div>
+                            <div>review_feedback, review_date</div>
+                            <div>area_address, area_pincode</div>
+                            <div><strong>FK:</strong> recipe_id, user_id</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 26 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 27: DATA DICTIONARY - TABLES OVERVIEW ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 15px;">DATABASE TABLES LIST (12 TABLES)</h2>
+
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%; text-align: center;">Sr. No.</th>
+                            <th style="width: 45%;">Table Names</th>
+                            <th style="width: 40%;">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="text-align: center;"><strong>1</strong></td><td><strong>subscription</strong></td><td>Subscription packages and pricing tiers</td></tr>
+                        <tr><td style="text-align: center;"><strong>2</strong></td><td><strong>area</strong></td><td>Serviceable delivery areas & postal pincodes</td></tr>
+                        <tr><td style="text-align: center;"><strong>3</strong></td><td><strong>user</strong></td><td>Customer and administrator user profiles</td></tr>
+                        <tr><td style="text-align: center;"><strong>4</strong></td><td><strong>category</strong></td><td>Main cuisine / course categories</td></tr>
+                        <tr><td style="text-align: center;"><strong>5</strong></td><td><strong>sub_category</strong></td><td>Detailed recipe classifications</td></tr>
+                        <tr><td style="text-align: center;"><strong>6</strong></td><td><strong>recipe</strong></td><td>Recipes with ingredients, nutrition & video</td></tr>
+                        <tr><td style="text-align: center;"><strong>7</strong></td><td><strong>review</strong></td><td>User ratings and reviews on recipes</td></tr>
+                        <tr><td style="text-align: center;"><strong>8</strong></td><td><strong>product</strong></td><td>Grocery items, spices, kitchen products</td></tr>
+                        <tr><td style="text-align: center;"><strong>9</strong></td><td><strong>order</strong></td><td>Customer orders and delivery addresses</td></tr>
+                        <tr><td style="text-align: center;"><strong>10</strong></td><td><strong>order_item</strong></td><td>Individual items inside each order</td></tr>
+                        <tr><td style="text-align: center;"><strong>11</strong></td><td><strong>cart</strong></td><td>Temporary shopping cart for online store</td></tr>
+                        <tr><td style="text-align: center;"><strong>12</strong></td><td><strong>wishlist</strong></td><td>Saved favorite recipes by registered users</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 27 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 28: DATA DICTIONARY (TABLES 1 & 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+
+                <div class="section-subheading">1. SUBSCRIPTION TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>sub_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Subscription ID</td></tr>
+                        <tr><td>sub_name</td><td>varchar(50)</td><td>Not Null</td><td>Subscription Plan Name</td></tr>
+                        <tr><td>sub_description</td><td>varchar(255)</td><td>Null</td><td>Plan Perks & Benefits</td></tr>
+                        <tr><td>sub_price</td><td>int</td><td>Not Null</td><td>Cost of Subscription Plan</td></tr>
+                        <tr><td>sub_duration</td><td>varchar(100)</td><td>Not Null</td><td>Duration (e.g., 30 Days, 1 Year)</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 25px;">2. AREA TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>area_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Area ID</td></tr>
+                        <tr><td>area_address</td><td>varchar(100)</td><td>Not Null</td><td>Name of Locality / Area</td></tr>
+                        <tr><td>area_pincode</td><td>varchar(6)</td><td>Not Null</td><td>6-Digit Postal Code</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 28 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 29: DATA DICTIONARY (TABLES 3 & 4) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+
+                <div class="section-subheading">3. USER TABLE</div>
+                <table class="report-table" style="font-size: 12px;">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>user_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique User ID</td></tr>
+                        <tr><td>user_name</td><td>varchar(50)</td><td>Not Null</td><td>Full Name / Username</td></tr>
+                        <tr><td>user_contact</td><td>varchar(10)</td><td>Not Null</td><td>10-digit Phone Number</td></tr>
+                        <tr><td>email</td><td>varchar(50)</td><td>Not Null</td><td>Email Address (Unique)</td></tr>
+                        <tr><td>password</td><td>varchar(15)</td><td>Not Null</td><td>Encrypted / Plain Password</td></tr>
+                        <tr><td>is_admin</td><td>int</td><td>Null</td><td>1 = Admin, 0/Null = Customer</td></tr>
+                        <tr><td>sub_id</td><td>int</td><td>Foreign Key</td><td>Linked Subscription Plan ID</td></tr>
+                        <tr><td>area_id</td><td>int</td><td>Foreign Key</td><td>Linked Delivery Area ID</td></tr>
+                        <tr><td>sub_start_date</td><td>date</td><td>Null</td><td>Subscription Activation Date</td></tr>
+                        <tr><td>expire_date</td><td>date</td><td>Null</td><td>Subscription Expiry Date</td></tr>
+                        <tr><td>profile_pic</td><td>varchar(100)</td><td>Null</td><td>Avatar Image Path</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 15px;">4. CATEGORY TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>category_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Category ID</td></tr>
+                        <tr><td>category_name</td><td>varchar(50)</td><td>Not Null</td><td>Name of Cuisine / Meal Category</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 29 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 30: DATA DICTIONARY (TABLES 5 & 6) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+
+                <div class="section-subheading">5. SUB_CATEGORY TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>sub_category_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Subcategory ID</td></tr>
+                        <tr><td>sub_category_name</td><td>varchar(50)</td><td>Not Null</td><td>Subcategory Title</td></tr>
+                        <tr><td>description</td><td>varchar(250)</td><td>Null</td><td>Brief Description</td></tr>
+                        <tr><td>category_id</td><td>int</td><td>Foreign Key</td><td>Reference to Parent Category</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 15px;">6. RECIPE TABLE</div>
+                <table class="report-table" style="font-size: 11.5px;">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>recipe_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Recipe ID</td></tr>
+                        <tr><td>user_id</td><td>int</td><td>Foreign Key</td><td>Author / Submitter User ID</td></tr>
+                        <tr><td>recipe_name</td><td>varchar(100)</td><td>Not Null</td><td>Title of the Dish</td></tr>
+                        <tr><td>recipe_desc</td><td>varchar(500)</td><td>Null</td><td>Detailed Overview of Recipe</td></tr>
+                        <tr><td>ingridents</td><td>varchar(1500)</td><td>Not Null</td><td>List of Required Ingredients</td></tr>
+                        <tr><td>recipe_prepare_time</td><td>varchar(100)</td><td>Null</td><td>Prep Duration (e.g. 15 Mins)</td></tr>
+                        <tr><td>recipe_cooking_time</td><td>varchar(100)</td><td>Null</td><td>Cooking Duration (e.g. 30 Mins)</td></tr>
+                        <tr><td>recipe_video</td><td>varchar(100)</td><td>Null</td><td>YouTube / Video Guide Embed Code</td></tr>
+                        <tr><td>sub_category_id</td><td>int</td><td>Foreign Key</td><td>Linked Subcategory ID</td></tr>
+                        <tr><td>recipe_image, 1..4</td><td>varchar(100)</td><td>Null</td><td>Cover & Step Images</td></tr>
+                        <tr><td>calories, fat, carbs, protein</td><td>varchar(100)</td><td>Null</td><td>Nutritional Values per Serving</td></tr>
+                        <tr><td>steps</td><td>varchar(1500)</td><td>Null</td><td>Sequential Cooking Instructions</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 30 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 31: DATA DICTIONARY (TABLES 7 & 8) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+
+                <div class="section-subheading">7. REVIEW TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>review_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Review ID</td></tr>
+                        <tr><td>recipe_id</td><td>int</td><td>Foreign Key</td><td>Target Recipe ID</td></tr>
+                        <tr><td>user_id</td><td>int</td><td>Foreign Key</td><td>Reviewer User ID</td></tr>
+                        <tr><td>review_date</td><td>date</td><td>Not Null</td><td>Date Review Submitted</td></tr>
+                        <tr><td>review_feedback</td><td>varchar(250)</td><td>Not Null</td><td>Customer Review Comments</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 25px;">8. PRODUCT TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>product_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Product ID</td></tr>
+                        <tr><td>product_name</td><td>varchar(100)</td><td>Not Null</td><td>Name of Grocery / Spice Item</td></tr>
+                        <tr><td>product_desc</td><td>varchar(500)</td><td>Null</td><td>Product Description & Specs</td></tr>
+                        <tr><td>product_weight</td><td>varchar(100)</td><td>Null</td><td>Net Weight (e.g., 500g, 1kg)</td></tr>
+                        <tr><td>product_price</td><td>int</td><td>Not Null</td><td>Selling Price in ₹</td></tr>
+                        <tr><td>product_image</td><td>varchar(100)</td><td>Null</td><td>Product Photo Filename</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 31 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 32: DATA DICTIONARY (TABLES 9 & 10) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+
+                <div class="section-subheading">9. ORDER TABLE</div>
+                <table class="report-table" style="font-size: 12px;">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>order_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Order ID</td></tr>
+                        <tr><td>user_id</td><td>int</td><td>Foreign Key</td><td>Customer User ID</td></tr>
+                        <tr><td>order_date</td><td>date</td><td>Not Null</td><td>Date of Order Placement</td></tr>
+                        <tr><td>total_amt</td><td>int</td><td>Not Null</td><td>Grand Total Amount in ₹</td></tr>
+                        <tr><td>payment_status</td><td>varchar(200)</td><td>Not Null</td><td>Status (Pending / Paid / COD)</td></tr>
+                        <tr><td>street_add</td><td>varchar(200)</td><td>Null</td><td>Delivery Street Address</td></tr>
+                        <tr><td>city</td><td>varchar(50)</td><td>Null</td><td>Delivery City</td></tr>
+                        <tr><td>zip_code</td><td>varchar(6)</td><td>Null</td><td>Postal Pincode</td></tr>
+                        <tr><td>contact</td><td>varchar(10)</td><td>Null</td><td>Recipient Phone Number</td></tr>
+                        <tr><td>email</td><td>varchar(50)</td><td>Null</td><td>Recipient Email Address</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 15px;">10. ORDER_ITEM TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>order_item_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Line Item ID</td></tr>
+                        <tr><td>order_id</td><td>int</td><td>Foreign Key</td><td>Parent Order Reference</td></tr>
+                        <tr><td>product_id</td><td>int</td><td>Foreign Key</td><td>Purchased Product ID</td></tr>
+                        <tr><td>order_item_qty</td><td>int</td><td>Not Null</td><td>Quantity Ordered</td></tr>
+                        <tr><td>order_item_price</td><td>int</td><td>Not Null</td><td>Unit Price at Purchase</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 32 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 33: DATA DICTIONARY (TABLES 11 & 12) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">DATA DICTIONARY</h1>
+
+                <div class="section-subheading">11. CART TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>cart_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Cart Record ID</td></tr>
+                        <tr><td>user_id</td><td>int</td><td>Foreign Key</td><td>Owner User ID</td></tr>
+                        <tr><td>product_id</td><td>int</td><td>Foreign Key</td><td>Selected Product ID</td></tr>
+                        <tr><td>cart_qty</td><td>int</td><td>Not Null</td><td>Item Quantity in Cart</td></tr>
+                        <tr><td>cart_price</td><td>int</td><td>Not Null</td><td>Total Calculated Price</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="section-subheading" style="margin-top: 25px;">12. WISHLIST TABLE</div>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>Field Name</th><th>Datatype</th><th>Constraint</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>wishlist_id</td><td>int</td><td>Primary Key (Auto)</td><td>Unique Wishlist ID</td></tr>
+                        <tr><td>user_id</td><td>int</td><td>Foreign Key</td><td>User ID</td></tr>
+                        <tr><td>recipe_id</td><td>int</td><td>Foreign Key</td><td>Saved Recipe ID</td></tr>
+                        <tr><td>wishlist_date</td><td>date</td><td>Not Null</td><td>Date Added to Wishlist</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="page-footer">Page 33 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 34: PROCESS DESCRIPTION (ADMIN) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS DESCRIPTION</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ ADMIN SIDE PROCESSES</h2>
+
+                <div style="font-size: 14.5px; line-height: 1.8;">
+                    <p><strong>• Admin Authentication & Security:</strong><br>
+                    Admins access the administrative console via a secure credentials validation gate (Email/Password). Unauthorized requests are redirected to prevent breach.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Category & Subcategory Management:</strong><br>
+                    Allows administrators to organize recipes and culinary domains into structured categories (e.g. Italian, Indian, Bakery) and subcategories with descriptions.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Recipe Catalog Control:</strong><br>
+                    Admins can create, update, and remove recipes complete with preparation/cooking durations, multi-angle images, YouTube tutorial embeds, ingredient lists, and nutritional facts.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Product & Inventory Management:</strong><br>
+                    Manage e-commerce grocery products, prices, package weights, and display photos for the integrated kitchen shop.</p>
+                </div>
+
+                <div class="page-footer">Page 34 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 35: PROCESS DESCRIPTION (ADMIN Cont..) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS DESCRIPTION (Cont..)</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ ADMIN SIDE PROCESSES (Cont..)</h2>
+
+                <div style="font-size: 14.5px; line-height: 1.8;">
+                    <p><strong>• Customer Order & Invoice Processing:</strong><br>
+                    Admins monitor customer orders, review itemized breakdowns, update payment statuses, verify shipping addresses, and generate invoices.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Subscription Tier Management:</strong><br>
+                    Admins can define customized membership tiers, adjust monthly/annual pricing, and specify subscriber perks (such as ad-free videos, masterclasses, and chef consultation).</p>
+
+                    <p style="margin-top: 12px;"><strong>• Review Moderation & Feedback:</strong><br>
+                    Admins review customer feedback and star ratings on recipes, moderating inappropriate remarks to maintain high platform quality.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Data Analytics & Reporting:</strong><br>
+                    Generates visual and tabular reports on revenue, top-selling grocery items, most viewed recipes, and new user signups.</p>
+                </div>
+
+                <div class="page-footer">Page 35 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 36: PROCESS DESCRIPTION (USER) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS DESCRIPTION</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ USER SIDE PROCESSES</h2>
+
+                <div style="font-size: 14.5px; line-height: 1.8;">
+                    <p><strong>• User Registration & Profile Management:</strong><br>
+                    New users create an account with email, phone, and password. Registered users can update personal details, delivery addresses, and profile pictures.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Recipe Discovery & Search:</strong><br>
+                    Users can search recipes by title, filter by cuisine/category, or utilize live auto-suggestions to find dishes instantly.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Interactive Video Player & Step Guide:</strong><br>
+                    Users watch embedded cooking video tutorials while following numbered cooking steps and checking off ingredients.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Nutrition Insights:</strong><br>
+                    Every recipe displays real-time nutrient counts for calories, carbohydrates, fat, and protein to support healthy meal planning.</p>
+                </div>
+
+                <div class="page-footer">Page 36 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 37: PROCESS DESCRIPTION (USER Cont..) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS DESCRIPTION (Cont..)</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ USER SIDE PROCESSES (Cont..)</h2>
+
+                <div style="font-size: 14.5px; line-height: 1.8;">
+                    <p><strong>• Grocery Shopping & Cart:</strong><br>
+                    Users can browse packaged ingredients, spices, and cooking gear in the shop, update cart quantities, and calculate sub-totals dynamically.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Order Placement & Billing:</strong><br>
+                    Provides delivery details, selects payment method (Cash on Delivery / Online), reviews billing summary, and places orders.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Recipe Submission:</strong><br>
+                    Passionate home cooks can upload original recipes, multi-view images, step descriptions, and preparation durations directly from their dashboard.</p>
+
+                    <p style="margin-top: 12px;"><strong>• Reviews & Wishlist:</strong><br>
+                    Users save favorite recipes to their wishlist for quick access and post ratings/comments on recipes they cooked.</p>
+                </div>
+
+                <div class="page-footer">Page 37 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 38: PROCESS ALGORITHM (ADMIN) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS ALGORITHM</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ ADMIN ALGORITHM</h2>
+
+                <div style="font-size: 15px; line-height: 1.9;">
+                    <p><strong>• Step 1 :</strong> Start</p>
+                    <p><strong>• Step 2 :</strong> Admin inputs username/email and password.</p>
+                    <p><strong>• Step 3 :</strong> System validates credentials against database (<code>user</code> table with <code>is_admin=1</code>).</p>
+                    <p><strong>• Step 4 :</strong> If invalid, display error and return to Step 2; if valid, grant dashboard session.</p>
+                    <p><strong>• Step 5 :</strong> Admin manages Category & Subcategory records (Insert, Update, Delete).</p>
+                    <p><strong>• Step 6 :</strong> Admin creates and manages Recipe listings with video URLs, steps, and nutrition.</p>
+                    <p><strong>• Step 7 :</strong> Admin manages E-Commerce Products, prices, and stock images.</p>
+                    <p><strong>• Step 8 :</strong> Admin reviews customer Orders and verifies payment and shipping details.</p>
+                    <p><strong>• Step 9 :</strong> Admin configures Subscription tiers, delivery areas, and reviews feedback.</p>
+                    <p><strong>• Step 10 :</strong> Admin generates analytical reports (Revenue, Popular Recipes, User Signups).</p>
+                    <p><strong>• Step 11 :</strong> Admin logs out and destroys session.</p>
+                    <p><strong>• Step 12 :</strong> Stop</p>
+                </div>
+
+                <div class="page-footer">Page 38 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 39: PROCESS ALGORITHM (USER PART 1) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS ALGORITHM</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ USER ALGORITHM (PART 1)</h2>
+
+                <div style="font-size: 15px; line-height: 1.9;">
+                    <p><strong>• Step 1 :</strong> Start</p>
+                    <p><strong>• Step 2 :</strong> User opens the KitchenKoach home page.</p>
+                    <p><strong>• Step 3 :</strong> User browses recipe categories or uses auto-suggest search.</p>
+                    <p><strong>• Step 4 :</strong> Check if user has an active account. If YES, proceed to Step 6; If NO, go to Step 5.</p>
+                    <p><strong>• Step 5 :</strong> User fills out registration form (Full Name, Contact, Email, Password).</p>
+                    <p><strong>• Step 6 :</strong> User logs in with email and password to start session.</p>
+                    <p><strong>• Step 7 :</strong> User views recipe details, watches cooking video, and checks ingredient list.</p>
+                    <p><strong>• Step 8 :</strong> User adds recipe to Wishlist or visits Grocery Shop.</p>
+                    <p><strong>• Step 9 :</strong> In Shop, user selects products and adds them to Shopping Cart.</p>
+                </div>
+
+                <div class="page-footer">Page 39 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 40: PROCESS ALGORITHM (USER PART 2) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">PROCESS ALGORITHM</h1>
+                <h2 style="font-size: 16px; color: #0b2545; text-align: center; margin-bottom: 20px;">⭕ USER ALGORITHM (PART 2)</h2>
+
+                <div style="font-size: 15px; line-height: 1.9;">
+                    <p><strong>• Step 10 :</strong> User opens Cart page, modifies quantities, and reviews total amount.</p>
+                    <p><strong>• Step 11 :</strong> User proceeds to Checkout and provides street address, city, and pincode.</p>
+                    <p><strong>• Step 12 :</strong> User selects payment method (Cash On Delivery / Online) and confirms order.</p>
+                    <p><strong>• Step 13 :</strong> System generates Order ID, saves items in <code>order_item</code>, and clears cart.</p>
+                    <p><strong>• Step 14 :</strong> User visits Profile to track past orders and download invoice.</p>
+                    <p><strong>• Step 15 :</strong> User uploads custom recipe or posts feedback/review on existing recipes.</p>
+                    <p><strong>• Step 16 :</strong> User logs out.</p>
+                    <p><strong>• Step 17 :</strong> Stop</p>
+                </div>
+
+                <div class="page-footer">Page 40 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 41 TO 63: INPUT / OUTPUT DESIGN (ADMIN & USER) ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">INPUT/OUTPUT DESIGN</h1>
+                <h2 style="font-size: 15px; color: #0b2545; text-align: center; margin-bottom: 15px;">---- ADMIN PANEL ----</h2>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Admin Login Page (<code>/sign/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <div style="max-width: 320px; margin: 0 auto; border: 1px solid #cbd5e1; border-radius: 6px; padding: 15px; background: #fff; text-align: center;">
+                            <h4 style="color: #0b2545; margin-bottom: 10px;">Admin Authentication</h4>
+                            <input type="text" placeholder="Admin Email / Username" style="width: 100%; padding: 6px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 4px;" disabled>
+                            <input type="password" placeholder="Password" style="width: 100%; padding: 6px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;" disabled>
+                            <button style="background: #0b2545; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; width: 100%;">LOGIN TO ADMIN PANEL</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Admin Dashboard (<code>/dashboard/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; margin-bottom: 10px;">
+                            <div style="background: #e0f2fe; padding: 10px; border-radius: 6px;"><strong>Recipes</strong><br><span style="font-size: 18px; color: #0284c7; font-weight: bold;">48</span></div>
+                            <div style="background: #fef3c7; padding: 10px; border-radius: 6px;"><strong>Products</strong><br><span style="font-size: 18px; color: #d97706; font-weight: bold;">62</span></div>
+                            <div style="background: #dcfce7; padding: 10px; border-radius: 6px;"><strong>Orders</strong><br><span style="font-size: 18px; color: #16a34a; font-weight: bold;">129</span></div>
+                            <div style="background: #f3e8ff; padding: 10px; border-radius: 6px;"><strong>Users</strong><br><span style="font-size: 18px; color: #9333ea; font-weight: bold;">310</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 41 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 42 TO 63 SAMPLE SUMMARIZED UI PAGES ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">INPUT/OUTPUT DESIGN (ADMIN)</h1>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Add Recipe Page (<code>/insrecipe/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <table style="width: 100%; font-size: 12px;">
+                            <tr><td style="width: 30%;">Recipe Title:</td><td><input type="text" value="Paneer Butter Masala" style="width: 100%; padding: 4px;" disabled></td></tr>
+                            <tr><td>Category:</td><td><input type="text" value="Main Course > North Indian" style="width: 100%; padding: 4px;" disabled></td></tr>
+                            <tr><td>Prep / Cook Time:</td><td><input type="text" value="15 Mins / 25 Mins" style="width: 100%; padding: 4px;" disabled></td></tr>
+                            <tr><td>Video Embed Code:</td><td><input type="text" value="https://youtube.com/embed/xyz123" style="width: 100%; padding: 4px;" disabled></td></tr>
+                            <tr><td>Nutrition (Cal, Pro):</td><td><input type="text" value="380 kcal | 14g Protein | 18g Fat" style="width: 100%; padding: 4px;" disabled></td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Manage Products (<code>/product/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <table class="report-table" style="font-size: 11px; margin: 0;">
+                            <thead><tr><th>ID</th><th>Product</th><th>Weight</th><th>Price</th><th>Action</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>Organic Garam Masala</td><td>100g</td><td>₹85</td><td>Edit | Delete</td></tr>
+                                <tr><td>2</td><td>Extra Virgin Olive Oil</td><td>500ml</td><td>₹450</td><td>Edit | Delete</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 42 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 53: USER INTERFACE DESIGNS ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">INPUT/OUTPUT DESIGN</h1>
+                <h2 style="font-size: 15px; color: #0b2545; text-align: center; margin-bottom: 15px;">---- USER PORTAL ----</h2>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ User Home & Recipe Showcase (<code>/client/index/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <div style="background: #0b2545; color: white; padding: 12px; border-radius: 4px; text-align: center; margin-bottom: 8px;">
+                            <h3 style="font-size: 14px;">Master Your Kitchen with KitchenKoach</h3>
+                            <p style="font-size: 11px;">Explore chef-curated recipes, video tutorials & order ingredients instantly.</p>
+                        </div>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <div style="border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px; width: 45%; text-align: center;">🍲 Italian Pasta</div>
+                            <div style="border: 1px solid #cbd5e1; padding: 6px; border-radius: 4px; width: 45%; text-align: center;">🍛 Shahi Paneer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Single Recipe View with Video & Steps (<code>/client/single_recipe/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <p><strong>Ingredients:</strong> Paneer, Butter, Cream, Tomatoes, Spices</p>
+                        <p><strong>Nutrition:</strong> 340 kcal | 12g Protein | 15g Fat</p>
+                        <p><strong>Steps:</strong> 1. Sauté onions & spices → 2. Add puree → 3. Simmer paneer</p>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 53 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 59: USER CART & CHECKOUT ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">INPUT/OUTPUT DESIGN (USER Cont..)</h1>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Shopping Cart (<code>/client/shopping_cart/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <table class="report-table" style="font-size: 11.5px; margin: 0;">
+                            <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+                            <tbody>
+                                <tr><td>Pure Kesar Box</td><td>₹250</td><td>1</td><td>₹250</td></tr>
+                                <tr><td>Basmati Rice 1kg</td><td>₹120</td><td>2</td><td>₹240</td></tr>
+                                <tr><td colspan="3" style="text-align: right;"><strong>Grand Total:</strong></td><td><strong>₹490</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="ui-showcase">
+                    <div class="ui-showcase-title">⭕ Checkout & Billing (<code>/client/checkout/</code>)</div>
+                    <div class="ui-mock-screen">
+                        <p><strong>Delivery Address:</strong> B-204, Royal Palms, Mehsana, Gujarat - 384002</p>
+                        <p><strong>Payment Method:</strong> Cash On Delivery (COD)</p>
+                        <button style="background: #16a34a; color: white; border: none; padding: 6px 14px; border-radius: 4px; font-weight: bold; margin-top: 5px;">PLACE ORDER NOW</button>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 59 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 64: TESTING ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">TESTING</h1>
+
+                <div style="font-size: 15px; line-height: 1.8; text-align: justify; margin-top: 20px;">
+                    <p style="font-style: italic; font-weight: 600; color: #0b2545; margin-bottom: 20px;">
+                        “Testing is a quality assurance process designed to verify and validate that the system meets all functional, operational, and performance requirements without defects.”
+                    </p>
+
+                    <div class="section-subheading">1) Validation Testing :</div>
+                    <p style="margin-bottom: 18px;">
+                        Validation testing ensures user inputs comply with business logic and constraints:
+                    </p>
+                    <ul class="bullet-list" style="margin-left: 10px;">
+                        <li><strong>Authentication Fields:</strong> Email formatting, password length, and duplicate email prevention.</li>
+                        <li><strong>Numeric Constraints:</strong> Phone number length (exact 10 digits), positive prices, and valid pincodes (6 digits).</li>
+                        <li><strong>File Uploads:</strong> Image extension validation (.jpg, .png) and max file size checks for recipe/product photos.</li>
+                    </ul>
+
+                    <div class="section-subheading">2) System & Integration Testing :</div>
+                    <p>
+                        System testing verifies the end-to-end integration between Django view controllers, MySQL database operations, cart calculations, order placements, and session security across modern web browsers.
+                    </p>
+                </div>
+
+                <div class="page-footer">Page 64 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 65: POST IMPLEMENTATION REVIEW ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">POST IMPLEMENTATION REVIEW</h1>
+
+                <div style="font-size: 15px; line-height: 1.85; text-align: justify; margin-top: 20px;">
+                    <ul class="check-list bullet-list">
+                        <li>The new <strong>KitchenKoach</strong> system substantially reduces manual overhead, automates culinary learning, and provides structured ingredient ordering on a single unified platform.</li>
+                        <li>All functional requirements specified during the system design phase have been successfully implemented and tested.</li>
+                    </ul>
+
+                    <div style="margin-top: 15px;">
+                        <ul class="bullet-list star-list">
+                            <li>All user and administrator requirements are thoroughly fulfilled.</li>
+                            <li>The admin can easily insert, update, and delete recipe categories, products, and subscription tiers.</li>
+                            <li>The system is intuitive, responsive, and easy to navigate for users of all technical proficiencies.</li>
+                            <li>Users can effortlessly discover recipes, calculate nutritional counts, and purchase ingredients.</li>
+                            <li>Admin can analyze user reviews and feedback to continuously refine platform offerings.</li>
+                            <li>Overall system security, load speed, and database reliability have performed exceptionally well.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="page-footer">Page 65 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 66: FUTURE ENHANCEMENT ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">FUTURE ENHANCEMENT</h1>
+
+                <div style="font-size: 15px; line-height: 1.85; text-align: justify; margin-top: 20px;">
+                    <p style="margin-bottom: 20px;">
+                        Software is never truly complete; as consumer habits and technological advancements grow, systems must evolve. In subsequent iterations of <strong>KitchenKoach</strong>, we plan to implement the following advanced capabilities:
+                    </p>
+
+                    <ul class="bullet-list star-list">
+                        <li><strong>AI-Powered Smart Recipe Generator:</strong> Leveraging Generative AI to suggest custom recipes based on ingredients currently present in the user's pantry.</li>
+                        <li><strong>Interactive Voice Cooking Assistant:</strong> Hands-free voice commands (“Next Step”, “Repeat Ingredients”) so users can cook without touching screens with messy hands.</li>
+                        <li><strong>Live Masterclass Streaming:</strong> Real-time streaming workshops hosted by verified master chefs with live audience Q&A.</li>
+                        <li><strong>Live GPS Order Tracking:</strong> Real-time map tracking of grocery and kitchenware delivery partners.</li>
+                        <li><strong>Integrated Payment Gateway:</strong> Seamless online payments via UPI, Credit/Debit cards, and Net Banking using Razorpay / Stripe.</li>
+                    </ul>
+                </div>
+
+                <div class="page-footer">Page 66 of 67</div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 67: BIBLIOGRAPHY ================= -->
+        <div class="page">
+            <div class="page-border"></div>
+            <div class="page-content">
+                <h1 class="main-heading">BIBLIOGRAPHY</h1>
+
+                <div style="font-size: 16px; line-height: 2.2; margin-top: 40px;">
+                    <p style="font-weight: bold; color: #0b2545; margin-bottom: 15px;">✓ References & Documentation :-</p>
+                    <ul class="bullet-list" style="margin-left: 20px;">
+                        <li><strong>Django Documentation :</strong> <span style="color: #2563eb;">https://docs.djangoproject.com/</span></li>
+                        <li><strong>Python Official Documentation :</strong> <span style="color: #2563eb;">https://www.python.org/</span></li>
+                        <li><strong>W3Schools Web Development Tutorials :</strong> <span style="color: #2563eb;">https://www.w3schools.com/</span></li>
+                        <li><strong>Bootstrap Framework :</strong> <span style="color: #2563eb;">https://getbootstrap.com/</span></li>
+                        <li><strong>Stack Overflow Community :</strong> <span style="color: #2563eb;">https://stackoverflow.com/</span></li>
+                        <li><strong>ChatGPT & Anthropic Claude / Google Gemini AI</strong></li>
+                        <li><strong>YouTube Culinary & Tech Channels</strong></li>
+                    </ul>
+                </div>
+
+                <div class="page-footer">Page 67 of 67</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

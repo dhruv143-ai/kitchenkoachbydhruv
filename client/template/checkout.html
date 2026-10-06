@@ -1,0 +1,380 @@
+<script
+      src="https://code.jquery.com/jquery-3.7.0.js"
+      integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM="
+      crossorigin="anonymous">
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.js"></script>
+
+<style>
+.parsley-errors-list {
+    color: red;
+}
+</style>
+
+<script>
+  $(document).ready(function() {
+      // Prevent alphabet input in contact number field
+      $('input[name="contact"]').on('keypress', function(e) {
+          if (e.which < 48 || e.which > 57) {
+              e.preventDefault();
+          }
+      });
+  });
+</script>
+
+{% extends 'c_header.html' %} {% load static %} {% block content %} 
+{% load mathfilters %}
+
+<!-- breadcrumb-area -->
+<div class="banner-area breadcrumb-area padding-top-120 padding-bottom-90">
+  <div class="bread-shapes">
+    <span class="b-shape-1 item-bounce"
+      ><img src="{% static 'assets/images/img/5.png' %}" alt=""
+    /></span>
+    <span class="b-shape-2"
+      ><img src="{% static 'assets/images/img/6.png' %}" alt=""
+    /></span>
+    <span class="b-shape-3"
+      ><img src="{% static 'assets/images/img/7.png' %}" alt=""
+    /></span>
+    <span class="b-shape-4"
+      ><img src="{% static 'assets/images/img/9.png' %}" alt=""
+    /></span>
+    <span class="b-shape-5"
+      ><img src="{% static 'assets/images/shapes/18.png' %}" alt=""
+    /></span>
+    <span class="b-shape-6 item-animateOne"
+      ><img src="{% static 'assets/images/img/7.png' %}" alt=""
+    /></span>
+  </div>
+  <div class="container padding-top-120">
+    <div class="row justify-content-center">
+      
+      <nav aria-label="breadcrumb">
+        <h2 class="page-title">Checkout</h2>
+       
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- checkout-area -->
+
+<div class="checkout-area padding-top-120 padding-bottom-120">
+  <div class="cshapes">
+    
+    <span class="cs-2 item-bounce"
+      ><img src="{% static 'assets/images/shapes/12.png' %}" alt=""
+    /></span>
+    <span class="cs-3"
+      ><img src="{% static 'assets/images/shapes/13.png' %}" alt=""
+    /></span>
+    <span class="cs-4"
+      ><img src="{% static 'assets/images/shapes/14.png' %}" alt=""
+    /></span>
+    <span class="cs-5"
+      ><img src="{% static 'assets/images/img/32.png' %}" alt=""
+    /></span>
+    <span class="cs-6"
+      ><img src="{% static 'assets/images/shapes/16.png' %}" alt=""
+    /></span>
+  </div>
+  
+  <div class="container">
+    
+    <div class="row">
+      <div class="col-lg-6 wow fadeInUp">
+        <div class="checkout-right">
+          <h4>Your Order</h4>
+          <div class="pricing-box">
+            <ul class="p-head">
+              <li class="uppercase">product image</li>
+              <li class="uppercase">product name</li>
+              <li class="uppercase">total</li>
+            </ul>
+            <div class="divider"></div>
+
+            {% for data in order_item %}
+            <ul>
+              <img src="/static/assets/images/product_image/{{data.product_id.product_image}}" 
+              alt="product_img" 
+              style="height: 100px; width: 90px; border-radius: 50%; margin-top: 10px;"/>
+              <li style="padding: 8%;">{{data.product_id.product_name}}</li>
+              <li style="padding: 7%;">{{data.order_item_price}}</li>
+            </ul><br><br>
+            {% endfor %}
+
+            {% if request.session.subscription %}
+
+            <ul>
+              <h5>Sub Total</h5>
+              <h5>{{order.total_amt}}</h5>
+            </ul>
+
+            <ul class="">
+              <li class="uppercase">discount (10%)</li>
+              <li class="total"><b>-₹{{order.total_amt|mul:0.1}}</b></li>
+            </ul>
+            <ul class="bg-white">
+              <li class="uppercase">total after discount</li>
+              <li class="total"><b>₹{{order.total_amt|mul:0.9}}</b></li>
+            </ul>
+
+            {% else %}
+            <ul>
+              <h5> Total</h5>
+              <h5>{{order.total_amt}}</h5>
+            </ul>
+            {% endif %}
+          </div>
+        <br />
+
+           
+            <input type="hidden" name="sub_id" value="{{data.sub_id}}" />
+            <input
+              type="hidden"
+              name="sub_duration"
+              value="{{data.sub_duration}}"
+            />
+            <!-- <button type="submit" class="btn">Subscribe Now</button> -->
+
+            <input
+              type="hidden"
+              name="name"
+              id="name"
+              required
+              class="form-control mb-4"
+              placeholder="Name"
+            />
+            
+          </div>
+        </div>
+      <div class="col-lg-6 wow fadeInUp">
+        <div class="checkout-left">
+          <h4>Billing Details</h4>
+
+          <form method="post" action="/client/bill_add/" data-parsley-validate>
+            {% csrf_token %}
+            <input type="hidden" name="order_id" value="{{order.order_id}}" />
+          
+            <input
+              type="text"
+              name="street_add"
+              placeholder="Street Address"
+              required
+              data-parsley-required-message="Street address is required"
+            />
+          
+            <select
+              name="area_id"
+              id="address"
+              required
+              data-parsley-required-message="Address is required"
+            >
+              {% for data in area %}
+              <option value="{{data.area_id}}">{{data.area_address}}</option>
+              {% endfor %}
+            </select>
+          
+            <input
+              type="text"
+              name="zip"
+              placeholder="Zip"
+              required
+              data-parsley-type="digits"
+              data-parsley-length="[6,6]"
+              data-parsley-required-message="Zip code is required"
+              data-parsley-type-message="Please enter a valid zip code"
+              data-parsley-length-message="Please enter exactly 6 digits"
+            />
+          
+            <input
+              type="tel"
+              name="contact"
+              placeholder="Phone"
+              data-parsley-type="digits"
+              data-parsley-required-message="Phone number is required"
+              data-parsley-type-message="Please enter a valid phone number"
+              data-parsley-length="[10,10]"
+              data-parsley-length-message="Please enter exactly 10 digits"
+              required
+            />
+          
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+              data-parsley-required-message="Email is required"
+              data-parsley-type-message="Please enter a valid email address"
+            />
+          
+            <!-- Razorpay Fake / Mock Checkout Trigger -->
+            <button type="button" id="btnRazorpayCheckout" class="btn razorpay-payment-button" style="width: 100%; margin-top: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="validateAndOpenRazorpay()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Pay with Razorpay (Test Mode)
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fake Razorpay Modal -->
+  <div id="razorpayModal" style="display: none; position: fixed; z-index: 99999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+    <div style="background: #ffffff; width: 100%; max-width: 440px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); font-family: 'Roboto', sans-serif; animation: rzpPop 0.3s ease-out;">
+      <!-- Razorpay Header -->
+      <div style="background: #0c2340; color: #fff; padding: 20px; position: relative;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="background: #3399cc; color: white; font-weight: 900; border-radius: 6px; padding: 4px 8px; font-size: 14px; letter-spacing: 1px;">RZP</div>
+            <div>
+              <h5 style="color: #fff; margin: 0; font-size: 16px; font-weight: 600;">KitchenKoach</h5>
+              <span style="background: #ffcc00; color: #000; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Test Mode (Fake)</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeRazorpayModal()" style="background: transparent; border: none; color: #fff; font-size: 20px; cursor: pointer; line-height: 1;">&times;</button>
+        </div>
+        <div style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="color: #cbd5e1; font-size: 13px;">Amount Payable</span>
+          <span style="font-size: 22px; font-weight: 700; color: #52e5ff;">
+            {% if request.session.subscription %}
+            ₹{{ order.total_amt }} <small style="font-size: 12px; color: #a5f3fc;">(10% Sub Discount applied)</small>
+            {% else %}
+            ₹{{ order.total_amt }}
+            {% endif %}
+          </span>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div id="rzpBody" style="padding: 20px;">
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 15px; font-weight: 500;">SELECT PAYMENT METHOD (SIMULATION)</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <!-- UPI -->
+          <label style="display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.2s; margin: 0;">
+            <input type="radio" name="rzp_method" value="upi" checked style="margin-right: 12px; width: auto;" />
+            <span style="font-weight: 500; font-size: 14px; color: #1e293b;">⚡ UPI / QR (Google Pay, PhonePe, Paytm)</span>
+          </label>
+
+          <!-- Cards -->
+          <label style="display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.2s; margin: 0;">
+            <input type="radio" name="rzp_method" value="card" style="margin-right: 12px; width: auto;" />
+            <span style="font-weight: 500; font-size: 14px; color: #1e293b;">💳 Cards (Visa / Mastercard / RuPay Test Card)</span>
+          </label>
+
+          <!-- Netbanking -->
+          <label style="display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: 0.2s; margin: 0;">
+            <input type="radio" name="rzp_method" value="netbanking" style="margin-right: 12px; width: auto;" />
+            <span style="font-weight: 500; font-size: 14px; color: #1e293b;">🏦 Netbanking (HDFC, SBI, ICICI, Axis)</span>
+          </label>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <button type="button" id="btnPaySimulate" onclick="simulatePaymentSuccess()" style="width: 100%; background: #3399cc; color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 16px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(51,153,204,0.3);">
+            Pay Test Amount
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 15px;">
+          <span style="font-size: 11px; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 4px;">
+            🔒 Secured by Razorpay Fake Test Sandbox
+          </span>
+        </div>
+      </div>
+
+      <!-- Processing / Success Screen -->
+      <div id="rzpLoader" style="display: none; padding: 40px 20px; text-align: center;">
+        <div id="rzpSpinner" style="width: 50px; height: 50px; border: 4px solid #e2e8f0; border-top: 4px solid #3399cc; border-radius: 50%; animation: rzpSpin 1s linear infinite; margin: 0 auto 20px;"></div>
+        <div id="rzpSuccessIcon" style="display: none; font-size: 48px; color: #10b981; margin-bottom: 15px;">✓</div>
+        <h4 id="rzpStatusText" style="font-size: 18px; color: #1e293b; margin-bottom: 8px;">Processing Payment...</h4>
+        <p id="rzpStatusSub" style="font-size: 13px; color: #64748b;">Please do not refresh or close this window</p>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes rzpSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes rzpPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .razorpay-payment-button {
+      background-color: #3399cc !important;
+      color: #fff !important;
+      padding: 14px 24px !important;
+      font-size: 16px !important;
+      cursor: pointer !important;
+      border-radius: 6px !important;
+      border: none !important;
+      transition: all 0.3s ease;
+    }
+    .razorpay-payment-button:hover {
+      background-color: #267fa8 !important;
+      box-shadow: 0 4px 15px rgba(51,153,204,0.4);
+    }
+  </style>
+
+  <script>
+    function validateAndOpenRazorpay() {
+      var form = document.querySelector('form[action="/client/bill_add/"]');
+      if (form) {
+        if (window.Parsley && $(form).parsley) {
+          var isValid = $(form).parsley().validate();
+          if (isValid === false) {
+            return;
+          }
+        } else if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+      }
+      document.getElementById('razorpayModal').style.display = 'flex';
+      document.getElementById('rzpBody').style.display = 'block';
+      document.getElementById('rzpLoader').style.display = 'none';
+    }
+
+    function closeRazorpayModal() {
+      document.getElementById('razorpayModal').style.display = 'none';
+    }
+
+    function simulatePaymentSuccess() {
+      document.getElementById('rzpBody').style.display = 'none';
+      document.getElementById('rzpLoader').style.display = 'block';
+      document.getElementById('rzpSpinner').style.display = 'block';
+      document.getElementById('rzpSuccessIcon').style.display = 'none';
+      document.getElementById('rzpStatusText').innerText = "Processing Payment...";
+      document.getElementById('rzpStatusSub').innerText = "Connecting to Razorpay Test Bank...";
+
+      setTimeout(function() {
+        document.getElementById('rzpSpinner').style.display = 'none';
+        document.getElementById('rzpSuccessIcon').style.display = 'block';
+        document.getElementById('rzpStatusText').innerText = "Payment Successful!";
+        var fakePayId = "pay_test_" + Math.random().toString(36).substring(2, 12);
+        document.getElementById('rzpStatusSub').innerText = "Payment ID: " + fakePayId;
+
+        setTimeout(function() {
+          var form = document.querySelector('form[action="/client/bill_add/"]');
+          if (form) {
+            var payInput = document.createElement('input');
+            payInput.type = 'hidden';
+            payInput.name = 'razorpay_payment_id';
+            payInput.value = fakePayId;
+            form.appendChild(payInput);
+            form.submit();
+          }
+        }, 1000);
+      }, 1200);
+    }
+  </script>
+      </div>
+    </div>
+</div>
+<br>
+<br>
+<br>
+<br>
+{% endblock %}

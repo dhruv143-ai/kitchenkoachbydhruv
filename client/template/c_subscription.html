@@ -1,0 +1,200 @@
+{% extends "c_header.html" %} {% block content %} {% load static %} {% load mathfilters %}
+
+<!-- breadcrumb-area -->
+<div class="banner-area breadcrumb-area padding-top-120 padding-bottom-90">
+  <div class="bread-shapes">
+    <span class="b-shape-1 item-bounce"
+      ><img src="{% static 'assets/images/img/5.png'%}" alt=""
+    /></span>
+    <span class="b-shape-2"
+      ><img src="{% static 'assets/images/img/6.png'%}" alt=""
+    /></span>
+    <span class="b-shape-3"
+      ><img src="{% static 'assets/images/img/7.png'%}" alt=""
+    /></span>
+    <span class="b-shape-4"
+      ><img src="{% static 'assets/images/img/9.png'%}" alt=""
+    /></span>
+    <span class="b-shape-5"
+      ><img src="{% static 'assets/images/shapes/18.png'%}" alt=""
+    /></span>
+    <span class="b-shape-6 item-animateOne"
+      ><img src="{% static 'assets/images/img/7.png'%}" alt=""
+    /></span>
+  </div>
+  <div class="container padding-top-120">
+    <div class="row justify-content-center">
+      <nav aria-label="breadcrumb">
+        <h2 class="page-title">Subscription Packages</h2>
+       
+    </div>
+  </div>
+</div>
+
+<!-- food-items countdown -->
+<div class="foods-counter menus-area">
+  <div class="container">
+    <div class="row foods-wrapper menus-wrapper">
+      {% for data in sub %}
+      <div class="col-lg-3 col-md-6">
+        <div class="single-food single-menus">
+          <img src="{% static 'assets/images/menu-item/menu2.png' %}" alt="" />
+          <h6>{{ data.sub_name }}</h6>
+          <p>{{ data.sub_description }}</p>
+          <p>₹{{ data.sub_price }}</p>
+          <p>{{ data.sub_duration }} Months</p>
+      
+          {% if request.session.subscription %}
+            <button type="button" class="btn btn-secondary" style="background-color: #6c757d; color: #fff; cursor: not-allowed;" disabled>
+              Already Subscribed
+            </button>
+          {% else %}
+            <form id="subForm_{{ data.sub_id }}" method="post" action="/client/c_sub/">
+              {% csrf_token %}
+              <input type="hidden" name="sub_id" value="{{ data.sub_id }}" />
+              <input type="hidden" name="sub_duration" value="{{ data.sub_duration }}" />
+              <button type="button" class="btn razorpay-sub-btn" style="background: #3399cc; color: #fff; border: none; padding: 10px 24px; font-weight: 600; border-radius: 6px;" onclick="openSubRazorpay('{{ data.sub_id }}', '{{ data.sub_name }}', '{{ data.sub_price }}', '{{ data.sub_duration }}')">
+                Subscribe with Razorpay
+              </button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% for data in messages %}
+    <div style="text-align: center; margin-top: 20px;">
+      <span class="alert alert-info" style="display: inline-block; padding: 10px 20px;">{{data}}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Fake Razorpay Subscription Modal -->
+<div id="subRzpModal" style="display: none; position: fixed; z-index: 99999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+  <div style="background: #ffffff; width: 100%; max-width: 440px; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); font-family: 'Roboto', sans-serif; animation: rzpPop 0.3s ease-out;">
+    <!-- Razorpay Header -->
+    <div style="background: #0c2340; color: #fff; padding: 20px; position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background: #3399cc; color: white; font-weight: 900; border-radius: 6px; padding: 4px 8px; font-size: 14px; letter-spacing: 1px;">RZP</div>
+          <div>
+            <h5 style="color: #fff; margin: 0; font-size: 16px; font-weight: 600;">KitchenKoach</h5>
+            <span style="background: #ffcc00; color: #000; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Test Mode (Fake)</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeSubRazorpayModal()" style="background: transparent; border: none; color: #fff; font-size: 20px; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+      <div style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline;">
+        <div>
+          <span id="subPlanTitle" style="color: #cbd5e1; font-size: 13px; display: block;">Subscription Plan</span>
+          <small id="subPlanDuration" style="color: #94a3b8; font-size: 11px;">Duration: 1 Month</small>
+        </div>
+        <span id="subPlanPrice" style="font-size: 24px; font-weight: 700; color: #52e5ff;">₹0</span>
+      </div>
+    </div>
+
+    <!-- Payment Methods -->
+    <div id="subRzpBody" style="padding: 20px;">
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 15px; font-weight: 500;">SELECT PAYMENT METHOD (SIMULATION)</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <label style="display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; margin: 0;">
+          <input type="radio" name="sub_rzp_method" value="upi" checked style="margin-right: 12px; width: auto;" />
+          <span style="font-weight: 500; font-size: 14px; color: #1e293b;">⚡ UPI / QR (Google Pay, PhonePe, Paytm)</span>
+        </label>
+
+        <label style="display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; margin: 0;">
+          <input type="radio" name="sub_rzp_method" value="card" style="margin-right: 12px; width: auto;" />
+          <span style="font-weight: 500; font-size: 14px; color: #1e293b;">💳 Cards (Visa / Mastercard / RuPay Test Card)</span>
+        </label>
+
+        <label style="display: flex; align-items: center; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; margin: 0;">
+          <input type="radio" name="sub_rzp_method" value="netbanking" style="margin-right: 12px; width: auto;" />
+          <span style="font-weight: 500; font-size: 14px; color: #1e293b;">🏦 Netbanking (All Indian Banks)</span>
+        </label>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <button type="button" id="btnSubPaySimulate" onclick="simulateSubPaymentSuccess()" style="width: 100%; background: #3399cc; color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 16px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(51,153,204,0.3);">
+          Pay & Activate Subscription
+        </button>
+      </div>
+
+      <div style="text-align: center; margin-top: 15px;">
+        <span style="font-size: 11px; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 4px;">
+          🔒 Secured by Razorpay Fake Test Sandbox
+        </span>
+      </div>
+    </div>
+
+    <!-- Processing / Success Screen -->
+    <div id="subRzpLoader" style="display: none; padding: 40px 20px; text-align: center;">
+      <div id="subRzpSpinner" style="width: 50px; height: 50px; border: 4px solid #e2e8f0; border-top: 4px solid #3399cc; border-radius: 50%; animation: rzpSpin 1s linear infinite; margin: 0 auto 20px;"></div>
+      <div id="subRzpSuccessIcon" style="display: none; font-size: 48px; color: #10b981; margin-bottom: 15px;">✓</div>
+      <h4 id="subRzpStatusText" style="font-size: 18px; color: #1e293b; margin-bottom: 8px;">Processing Subscription...</h4>
+      <p id="subRzpStatusSub" style="font-size: 13px; color: #64748b;">Please do not refresh or close this window</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes rzpSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes rzpPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .razorpay-sub-btn:hover {
+    background: #267fa8 !important;
+    box-shadow: 0 4px 12px rgba(51,153,204,0.4);
+  }
+</style>
+
+<script>
+  var activeSubFormId = null;
+
+  function openSubRazorpay(subId, name, price, duration) {
+    activeSubFormId = "subForm_" + subId;
+    document.getElementById('subPlanTitle').innerText = name;
+    document.getElementById('subPlanDuration').innerText = "Duration: " + duration + " Months";
+    document.getElementById('subPlanPrice').innerText = "₹" + price;
+    document.getElementById('subRzpModal').style.display = 'flex';
+    document.getElementById('subRzpBody').style.display = 'block';
+    document.getElementById('subRzpLoader').style.display = 'none';
+  }
+
+  function closeSubRazorpayModal() {
+    document.getElementById('subRzpModal').style.display = 'none';
+  }
+
+  function simulateSubPaymentSuccess() {
+    document.getElementById('subRzpBody').style.display = 'none';
+    document.getElementById('subRzpLoader').style.display = 'block';
+    document.getElementById('subRzpSpinner').style.display = 'block';
+    document.getElementById('subRzpSuccessIcon').style.display = 'none';
+    document.getElementById('subRzpStatusText').innerText = "Activating Subscription...";
+    document.getElementById('subRzpStatusSub').innerText = "Connecting to Razorpay Test Bank...";
+
+    setTimeout(function() {
+      document.getElementById('subRzpSpinner').style.display = 'none';
+      document.getElementById('subRzpSuccessIcon').style.display = 'block';
+      document.getElementById('subRzpStatusText').innerText = "Payment Successful!";
+      var fakePayId = "sub_pay_test_" + Math.random().toString(36).substring(2, 12);
+      document.getElementById('subRzpStatusSub').innerText = "Payment ID: " + fakePayId;
+
+      setTimeout(function() {
+        if (activeSubFormId) {
+          var form = document.getElementById(activeSubFormId);
+          if (form) {
+            form.submit();
+          }
+        }
+      }, 1000);
+    }, 1200);
+  }
+</script>
+
+<br />
+<br />
+<br />
+<br />
+
+{% endblock %}
